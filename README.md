@@ -9,7 +9,8 @@ Madby is an Emby plugin release package. The current build is checked against of
 - Media-info JSON snapshot persistence and restore.
 - External subtitle scan and immediate registration after native Emby subtitle downloads.
 - Media library checks, pinyin search and comparison of video versions.
-- Per-library fast import and optional episode numbering from DIAN115.
+- Per-library fast import and independent TMDB episode group matching.
+- Scheduled numbering checks, per-series overrides and mapping previews.
 - Intro and credits detection with separate library scopes.
 - Missing primary image refresh for movies, series, seasons, episodes and videos.
 - Chapter marker cleanup and media-library maintenance tasks.
@@ -25,19 +26,17 @@ Download:
 
 Download the single plugin file [Madby.dll](https://github.com/madbrolab/madby/releases/latest/download/Madby.dll).
 
-## 最新更新 0.3.22
+## 最新更新 0.3.23
 
-- 支持按媒体库开启快速入库，缺失封面可稍后补齐。大批量扫描自动合并媒体信息查询，减少限流等待。
-- 播放时优先处理所选版本，需要探测时直接交给 Emby，避免等待后台重试。
-- 设置整合为六个页签，新增拼音搜索、媒体版本对比、剧集组同步和失败条目批量重试。
-- 修复片头片尾标记越界、单集样本误用于整季的问题。
-- 修复异常回执导致通知丢失、检查更新时误保存其他设置的问题。
+- Madby 可独立使用剧集组，自动匹配 TMDB 编号，支持按计划核对已有媒体库。
+- 可按剧预览并固定顺序，批量调整连续集数。已同步且校验通过的旧规则自动保留。
+- 单集资料和剧照按映射补齐，同一本地季跨多个官方季时，片头片尾分开识别和继承。
 
-批量查询和剧集组同步需要支持相应功能的 DIAN115。旧版仍可单条查询。
+在「Madby → 元数据」开启「启用剧集组」并保存即可，无需配置 DIAN115。
 
 SHA256
 
-`ca140e156c59ea8d4414ce613952e5294b6506f7351604afefc992d01196fad7  Madby.dll`
+`26ff5caca99667011800cf734d71c4a38922f046ff5af1c619c7e874b41f3e62  Madby.dll`
 
 ## Install
 
