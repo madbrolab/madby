@@ -4,11 +4,13 @@ Madby is an Emby plugin release package. The current build is checked against of
 
 ## Features
 
-- dian115 FFP media-info injection with native Emby scan fallback.
+- DIAN115 media information lookup with native Emby scan fallback.
+- Automatic batching for large scans on compatible DIAN115 servers.
 - Media-info JSON snapshot persistence and restore.
 - External subtitle scan and immediate registration after native Emby subtitle downloads.
-- SubHD subtitle entry points.
-- Movie multi-version merge.
+- Media library checks, pinyin search and comparison of video versions.
+- Per-library fast import and optional episode numbering from DIAN115.
+- Intro and credits detection with separate library scopes.
 - Missing primary image refresh for movies, series, seasons, episodes and videos.
 - Chapter marker cleanup and media-library maintenance tasks.
 - Memory cleanup and batch-task resource recovery.
@@ -21,25 +23,27 @@ Download:
 
 - [Latest release](https://github.com/madbrolab/madby/releases/latest)
 
-The release asset is a single plugin file: `Madby.dll`.
+Download the single plugin file [Madby.dll](https://github.com/madbrolab/madby/releases/latest/download/Madby.dll).
 
-## 最新更新 0.3.19
+## 最新更新 0.3.22
 
-- 片头按季复用，新集自动继承。没有季规则时最多抽查 3 集。至少 2 集有有效样本，且所有样本起止时间各相差不超过 2 秒，才取中间值用于整季。已有标记保留。
-- 接入 TheIntroDB、SkipDB、AniSkip 和 IntroDB。外部数据默认关闭，与原生声纹、播放点击各有开关。外部优先，无可用季规则再用声纹，点击用于兜底和纠错。
-- 媒体信息回退到原生探测后，失败一次就停止，并在待处理页显示原因。修复文件或挂载后可手动重试。
-- 片头片尾识别可按名称多选媒体库。运行状态页支持分类、分页和查看单条失败详情。
-- 修复删除外挂字幕后轨道仍然显示的问题。跳过视频探测时也会同步字幕轨道。
+- 支持按媒体库开启快速入库，缺失封面可稍后补齐。大批量扫描自动合并媒体信息查询，减少限流等待。
+- 播放时优先处理所选版本，需要探测时直接交给 Emby，避免等待后台重试。
+- 设置整合为六个页签，新增拼音搜索、媒体版本对比、剧集组同步和失败条目批量重试。
+- 修复片头片尾标记越界、单集样本误用于整季的问题。
+- 修复异常回执导致通知丢失、检查更新时误保存其他设置的问题。
 
-SHA-256
+批量查询和剧集组同步需要支持相应功能的 DIAN115。旧版仍可单条查询。
 
-`584073e8f46c736fe5b8aaa2b7cf4f85582f6775405b13afef7f49a07e85d7ce`
+SHA256
+
+`ca140e156c59ea8d4414ce613952e5294b6506f7351604afefc992d01196fad7  Madby.dll`
 
 ## Install
 
 1. Download `Madby.dll` from the latest release.
-2. Copy `Madby.dll` into the Emby `plugins` directory.
-3. Restart Emby.
+2. Stop Emby and copy `Madby.dll` into its `plugins` directory.
+3. Start Emby.
 4. Open the Madby plugin page in Emby and configure it.
 
 ## Note
