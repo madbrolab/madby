@@ -1,6 +1,6 @@
 # Madby
 
-Madby is an Emby plugin release package. The current build is checked against official Emby 4.8.10.0, 4.9.5.0, 4.10.0.40 and 4.10.1.0 assemblies.
+Madby is an Emby plugin release package. The current build is checked against official Emby 4.8.10.0, 4.9.5.0, 4.10.0.40, 4.10.1.0, 4.11.0.13, 4.11.0.21, 4.11.0.24 and 4.11.0.26 assemblies.
 
 ## Features
 
@@ -26,17 +26,18 @@ Download:
 
 Download the single plugin file [Madby.dll](https://github.com/madbrolab/madby/releases/latest/download/Madby.dll).
 
-## 最新更新 0.3.23
+## 最新更新 0.3.24
 
-- Madby 可独立使用剧集组，自动匹配 TMDB 编号，支持按计划核对已有媒体库。
-- 可按剧预览并固定顺序，批量调整连续集数。已同步且校验通过的旧规则自动保留。
-- 单集资料和剧照按映射补齐，同一本地季跨多个官方季时，片头片尾分开识别和继承。
+- 修复 Emby 4.11 部分版本深度删除补丁加载失败的问题，避免同一条目在一次删除中重复清理。
+- 恢复播放优先探测、入库预探测和 ISO 外部探测工具路径设置。
+- 修复无头像人物和空媒体库过滤失效，以及 TMDB 图片请求未按配置转发的问题。
+- 修复片头识别和整季标记更新，适配 Emby 4.11.0.26。
 
-在「Madby → 元数据」开启「启用剧集组」并保存即可，无需配置 DIAN115。
+已验证 Emby 4.11.0.21、4.11.0.24 和 4.11.0.26。无需更新 DIAN115。
 
 SHA256
 
-`26ff5caca99667011800cf734d71c4a38922f046ff5af1c619c7e874b41f3e62  Madby.dll`
+`5e26a2320df80fa08b8d85cd330978c7b5260e0564c6f7975bb2803c030898c6  Madby.dll`
 
 ## Install
 
